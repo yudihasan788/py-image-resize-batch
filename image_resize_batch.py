@@ -1,0 +1,1 @@
+import sys,pathlib; from PIL import Image; src=pathlib.Path(sys.argv[1]); dst=pathlib.Path(sys.argv[2]); w,h=int(sys.argv[3]),int(sys.argv[4]); dst.mkdir(exist_ok=True); [Image.open(f).resize((w,h)).save(dst/f.name) for f in src.rglob("*.png") if f.is_file()]; print("Images resized")
